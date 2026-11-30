@@ -116,7 +116,7 @@ export default function BoxReveal({ onCompose, composeLabel = 'Composer un coffr
       <div className="relative flex h-[calc(100svh-4rem)] min-h-[600px] flex-col overflow-hidden px-gutter pb-8 pt-6">
         {/* Étiquettes du haut */}
         <m.div
-          className="caps relative z-20 flex justify-between gap-4 text-gold max-sm:text-[8px]"
+          className="caps relative z-20 flex justify-between gap-4 text-green max-sm:text-[8px]"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease }}
@@ -150,7 +150,7 @@ export default function BoxReveal({ onCompose, composeLabel = 'Composer un coffr
               className="absolute inset-0 grid origin-top place-items-center rounded-[18px] bg-green shadow-[0_30px_60px_rgba(0,0,0,0.35)]"
               style={{ rotateX: lidRot, y: lidY, opacity: lidOpacity, backfaceVisibility: 'hidden' }}
             >
-              <span className="absolute inset-[4%] rounded-[12px] border border-gold/70" />
+              <span className="absolute inset-[4%] rounded-[12px] border border-green/70" />
               <img decoding="async" src="/img/logos/patchi.png" alt="Patchi" className="relative w-[38%]" />
 
               {/* Ruban vertical et horizontal */}
@@ -183,7 +183,7 @@ export default function BoxReveal({ onCompose, composeLabel = 'Composer un coffr
           <m.button
             type="button"
             onClick={onCompose}
-            className="caps relative mt-2 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-[12px] font-medium text-forest-deep shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-colors hover:bg-[#e8cf8f]"
+            className="caps relative mt-2 inline-flex items-center gap-3 rounded-full bg-paper px-8 py-4 text-[12px] font-medium text-forest-deep shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-colors hover:bg-white"
             animate={opened ? { scale: [1, 1.08, 1], boxShadow: ['0 10px 30px rgba(0,0,0,0.3)', '0 0 0 10px rgba(201,169,106,0.35)', '0 10px 30px rgba(0,0,0,0.3)'] } : { scale: 1 }}
             transition={{ duration: 0.9, ease }}
             whileTap={{ scale: 0.96 }}

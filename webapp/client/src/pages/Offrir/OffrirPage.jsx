@@ -29,7 +29,7 @@ export default function OffrirPage({ tab, onAdd }) {
         <FadeUp as="p" delay={0.2} className="mx-auto mt-5 max-w-[460px] text-[15px] leading-[1.7] text-ink/75">{t(offrir.text)}</FadeUp>
 
         {/* Onglets */}
-        <nav aria-label={t('Idées cadeaux')} className="mt-10 inline-flex flex-wrap justify-center gap-1.5 rounded-full bg-[#f4f1ec] p-1.5">
+        <nav aria-label={t('Idées cadeaux')} className="mt-10 inline-flex flex-wrap justify-center gap-1.5 rounded-full bg-[#f1ebe4] p-1.5">
           {offrir.tabs.map((tb) => {
             const on = tb.id === current.id
             return (
@@ -87,7 +87,7 @@ export default function OffrirPage({ tab, onAdd }) {
       </section>
 
       {/* Services cadeau */}
-      <section className="bg-ink px-gutter py-[clamp(56px,6vw,88px)] text-cream">
+      <section className="bg-k-night px-gutter py-[clamp(56px,6vw,88px)] text-cream">
         <Reveal as="h2" className="text-[clamp(30px,3.4vw,46px)] font-light">
           {t('Le cadeau,')} <span className="accent">{t('jusqu’au bout')}</span>
         </Reveal>
@@ -100,13 +100,13 @@ export default function OffrirPage({ tab, onAdd }) {
         >
           {offrir.services.map((s) => (
             <m.div key={s.n} className="border-t border-cream/25 pt-5" variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } }}>
-              <p className="accent text-[32px] text-gold">{s.n}</p>
+              <p className="accent text-[32px] text-k-peach">{s.n}</p>
               <p className="mt-2.5 text-[17px]">{t(s.title)}</p>
               <p className="mt-1.5 text-[13px] leading-[1.7] text-cream/70">{t(s.text)}</p>
             </m.div>
           ))}
         </m.div>
-        <a href="https://wa.me/243817723066" target="_blank" rel="noreferrer" className="caps mt-10 inline-block border-b border-gold pb-1.5">{t('Composer un cadeau avec le concierge')} ⟶</a>
+        <a href="https://wa.me/243817723066" target="_blank" rel="noreferrer" className="caps mt-10 inline-block border-b border-k-peach pb-1.5">{t('Composer un cadeau avec le concierge')} ⟶</a>
       </section>
     </div>
   )

@@ -56,7 +56,7 @@ export default function MenuPanel({ open, onClose, onSearch }) {
 
           <m.nav
             id="menu-panel"
-            className="absolute left-1/2 top-3 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-lg bg-ink px-7 pb-8 pt-5 text-cream shadow-[0_40px_80px_rgba(0,0,0,0.35)]"
+            className="absolute left-1/2 top-3 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-lg bg-k-night px-7 pb-8 pt-5 text-cream shadow-[0_40px_80px_rgba(0,0,0,0.35)]"
             initial={{ clipPath: 'inset(0% 0% 92% 0% round 8px)' }}
             animate={{ clipPath: 'inset(0% 0% 0% 0% round 8px)' }}
             exit={{ clipPath: 'inset(0% 0% 92% 0% round 8px)', transition: { duration: 0.45, ease } }}
@@ -101,7 +101,7 @@ export default function MenuPanel({ open, onClose, onSearch }) {
                       aria-current={on ? 'page' : undefined}
                       className="group flex items-center gap-3 py-[15px] text-[18px] transition-[padding] duration-400 ease-lux hover:pl-2"
                     >
-                      {on && <span aria-hidden className="size-[7px] bg-gold" />}
+                      {on && <span aria-hidden className="size-[7px] bg-k-peach" />}
                       {t(l.label)}
                     </a>
                   </m.li>
@@ -115,11 +115,11 @@ export default function MenuPanel({ open, onClose, onSearch }) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.55 }}
             >
-              <button type="button" onClick={onSearch} className="flex items-center gap-2 text-left hover:text-gold">
+              <button type="button" onClick={onSearch} className="flex items-center gap-2 text-left hover:text-k-peach">
                 {t('Rechercher un produit')} ⟶
               </button>
-              <a href={contact.phoneHref ?? `tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-gold">{contact.phone} ↗</a>
-              <a href={`mailto:${contact.email}`} className="break-all hover:text-gold">{contact.email} ↗</a>
+              <a href={contact.phoneHref ?? `tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-k-peach">{contact.phone} ↗</a>
+              <a href={`mailto:${contact.email}`} className="break-all hover:text-k-peach">{contact.email} ↗</a>
               <LangSwitch className="caps mt-3 text-[11px]" />
             </m.div>
           </m.nav>
@@ -146,7 +146,7 @@ function BrandsMenu({ current, onClose }) {
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center gap-3 py-[15px] text-left text-[18px] transition-[padding] duration-400 ease-lux hover:pl-2"
       >
-        {inBrand && !open && <span aria-hidden className="size-[7px] bg-gold" />}
+        {inBrand && !open && <span aria-hidden className="size-[7px] bg-k-peach" />}
         {t('Marques')}
         <m.span aria-hidden className="ml-auto text-[14px]" animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.4, ease }}>
           ▾
@@ -172,7 +172,7 @@ function BrandsMenu({ current, onClose }) {
                     aria-current={on ? 'page' : undefined}
                     className="flex items-center gap-3 py-2.5 pl-5 text-[16px] text-cream/85 transition-[padding,color] duration-400 ease-lux last:pb-4 hover:pl-7 hover:text-cream"
                   >
-                    {on && <span aria-hidden className="size-[6px] bg-gold" />}
+                    {on && <span aria-hidden className="size-[6px] bg-k-peach" />}
                     {b.label}
                     {known && !brandOpen(b.id) && <span className="caps ml-auto text-[9px] text-cream/50">{t('Bientôt')}</span>}
                   </a>

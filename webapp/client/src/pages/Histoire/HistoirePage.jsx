@@ -24,10 +24,10 @@ export default function HistoirePage() {
   return (
     <div className="bg-white text-ink">
       {/* ============ Hero ============ */}
-      <section ref={heroRef} className="overflow-hidden bg-black px-gutter pb-[clamp(64px,8vw,104px)] text-cream">
+      <section ref={heroRef} className="overflow-hidden bg-k-night px-gutter pb-[clamp(64px,8vw,104px)] text-cream">
         <div className="grid grid-cols-[1fr_auto] items-end gap-12 pt-[clamp(72px,9vw,128px)] max-sm:grid-cols-1">
           <div>
-            <Reveal as="p" className="caps text-gold">{t(histoire.eyebrow)}</Reveal>
+            <Reveal as="p" className="caps text-k-peach">{t(histoire.eyebrow)}</Reveal>
             <h1 className="mt-6 text-[clamp(48px,7vw,104px)] font-light leading-none tracking-[-0.03em]">
               <Reveal as="span" delay={0.1} className="block">{t(histoire.title)}</Reveal>
               <Reveal as="span" delay={0.25} className="accent block tracking-[-0.01em]">{t(histoire.accent)}</Reveal>
@@ -44,7 +44,7 @@ export default function HistoirePage() {
           </m.div>
         </div>
         <div className="mt-14 overflow-hidden rounded">
-          <m.div className="grid aspect-[21/8] place-items-center bg-[#1c1c1c] max-sm:aspect-[4/3]" style={lite ? undefined : { scale: photoScale }}>
+          <m.div className="grid aspect-[21/8] place-items-center bg-[#3a1a11] max-sm:aspect-[4/3]" style={lite ? undefined : { scale: photoScale }}>
             <span className="caps text-[9px] text-cream/50">{t('[Photo d’une boutique Kenny’s, plein cadre, à fournir]')}</span>
           </m.div>
         </div>
@@ -128,13 +128,13 @@ export default function HistoirePage() {
       </section>
 
       {/* ============ Appel ============ */}
-      <section className="flex flex-wrap items-end justify-between gap-8 bg-black px-gutter py-[clamp(72px,9vw,120px)] text-cream">
+      <section className="flex flex-wrap items-end justify-between gap-8 bg-k-night px-gutter py-[clamp(72px,9vw,120px)] text-cream">
         <Reveal as="p" className="text-[clamp(36px,4.6vw,64px)] font-light leading-[1.1]">
           {t('Entrez dans')} <span className="accent">{t('nos Maisons.')}</span>
         </Reveal>
         <div className="flex flex-wrap gap-3">
-          <a href="#maison/kyra" className="caps bg-cream px-6 py-4 text-black transition-colors hover:bg-gold">{t('Découvrir les Maisons')}</a>
-          <a href="https://wa.me/243817723066" target="_blank" rel="noreferrer" className="caps border border-cream px-6 py-4 transition-colors hover:bg-cream hover:text-black">{t('Écrire au concierge')}</a>
+          <a href="#maison/kyra" className="caps bg-cream px-6 py-4 text-k-night transition-colors hover:bg-k-peach">{t('Découvrir les Maisons')}</a>
+          <a href="https://wa.me/243817723066" target="_blank" rel="noreferrer" className="caps border border-cream px-6 py-4 transition-colors hover:bg-cream hover:text-k-night">{t('Écrire au concierge')}</a>
         </div>
       </section>
     </div>
@@ -150,7 +150,7 @@ function ChapterVisual({ visual, t }) {
     )
   }
   if (visual.kind === 'word') {
-    return <div className="grid aspect-video place-items-center bg-black text-[40px] font-medium text-cream">{visual.label}</div>
+    return <div className="grid aspect-video place-items-center bg-k-night text-[40px] font-medium text-cream">{visual.label}</div>
   }
   return <div className="caps grid aspect-video place-items-center bg-[#e6e0d6] text-[9px] text-ink/60">{t(visual.label)}</div>
 }

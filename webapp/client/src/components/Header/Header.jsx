@@ -18,7 +18,7 @@ const linkClass =
   'caps relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-400 after:ease-lux hover:after:origin-left hover:after:scale-x-100'
 
 // Pastille grise (style Haven)
-const pill = 'pointer-events-auto flex h-10 items-center rounded-md bg-[#f4f4f4] text-ink transition-colors duration-300 hover:bg-[#ececec]'
+const pill = 'pointer-events-auto flex h-10 items-center rounded-md bg-[#f3eee8] text-ink transition-colors duration-300 hover:bg-[#ebe4dc]'
 
 /**
  * Header façon Haven.
@@ -94,7 +94,7 @@ export default function Header({ cartCount = 0, ready = true, onCart }) {
                   exit={{ opacity: 0, x: -12 }}
                   transition={{ duration: 0.4, ease }}
                 >
-                  <img src="img/logos/Kclick_logo_paysage.png" alt="Logo" className="h-12 w-auto max-sm:h-8" />
+                  <img src="/img/logos/Kclick_logo_paysage.webp" alt="Kclick" width="97" height="40" className="h-10 w-auto max-sm:h-8" />
                 </m.a>
               )}
             </AnimatePresence>
@@ -212,7 +212,7 @@ export default function Header({ cartCount = 0, ready = true, onCart }) {
                     <BagIcon className="size-[22px]" />
                     <m.span
                       key={bump}
-                      className="absolute right-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-ink text-[9px] leading-none text-cream"
+                      className="absolute right-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-k-orange text-[9px] leading-none text-cream"
                       initial={bump ? { scale: 1.5 } : false}
                       animate={{ scale: 1 }}
                       transition={{ duration: 0.35, ease }}

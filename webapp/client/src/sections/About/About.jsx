@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1]
 export default function About({ about }) {
   const t = useT()
   return (
-    <section id="kennys" className="bg-black px-gutter pt-[clamp(80px,10vw,150px)] pb-[clamp(56px,7vw,110px)] text-white">
+    <section id="kennys" className="bg-k-night px-gutter pt-[clamp(80px,10vw,150px)] pb-[clamp(56px,7vw,110px)] text-white">
       <div className="grid grid-cols-12 gap-x-12 gap-y-14 max-[900px]:grid-cols-1">
         <div className="col-span-7 max-[900px]:col-span-1">
           <SectionTitle eyebrow={about.eyebrow} title={about.title} accent={about.accent} accentInline />
@@ -36,7 +36,7 @@ export default function About({ about }) {
           {about.stats.map((s, i) => (
             <m.div
               key={s.label}
-              className={`border-t border-gold/45 pt-9 ${i < 2 ? 'pb-14' : ''}`}
+              className={`border-t border-k-peach/45 pt-9 ${i < 2 ? 'pb-14' : ''}`}
               variants={{
                 hidden: { opacity: 0, y: 24 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
@@ -44,7 +44,7 @@ export default function About({ about }) {
             >
               <dd className="font-serif text-[clamp(56px,5.6vw,80px)] leading-[0.9]">
                 {s.value}
-                {s.suffix && <span className="text-gold">{s.suffix}</span>}
+                {s.suffix && <span className="text-k-peach">{s.suffix}</span>}
               </dd>
               <dt className="caps mt-5 text-white/70">{t(s.label)}</dt>
             </m.div>

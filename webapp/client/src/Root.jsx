@@ -47,9 +47,12 @@ function Spaces() {
   }, [])
 
   if (!dashboard) return <App />
+  // Le dashboard garde ses polices (Jost, Cormorant) : le thème kclick (Nunito, Quicksand) ne concerne que le site client
   return (
-    <Suspense fallback={<div className="grid min-h-svh place-items-center bg-d-bg font-sans text-sm text-d-muted">Chargement…</div>}>
-      <Dashboard />
-    </Suspense>
+    <div className="dash-theme">
+      <Suspense fallback={<div className="grid min-h-svh place-items-center bg-d-bg font-sans text-sm text-d-muted">Chargement…</div>}>
+        <Dashboard />
+      </Suspense>
+    </div>
   )
 }
