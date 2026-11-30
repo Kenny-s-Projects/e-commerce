@@ -94,7 +94,7 @@ export default function Header({ cartCount = 0, ready = true, onCart }) {
                   exit={{ opacity: 0, x: -12 }}
                   transition={{ duration: 0.4, ease }}
                 >
-                  <img src="/img/logos/Kclick_logo_paysage.webp" alt="Kclick" width="97" height="40" className="h-10 w-auto max-sm:h-8" />
+                  <img src="img/logos/Kclick_logo_paysage.png" alt="Logo" className="h-12 w-auto" />
                 </m.a>
               )}
             </AnimatePresence>
