@@ -34,7 +34,6 @@ export default function AidePage({ section }) {
 
   return (
     <div className="bg-white text-ink">
-      {/* ============ En-tête + recherche ============ */}
       <section className="bg-cream px-gutter pb-14 pt-[clamp(56px,7vw,104px)]">
         <Reveal as="p" className="caps text-gold">{t('Aide')}</Reveal>
         <Reveal as="h1" delay={0.1} className="mt-4 text-[clamp(40px,5.6vw,80px)] font-light leading-[1.02]">
@@ -59,7 +58,7 @@ export default function AidePage({ section }) {
           />
         </m.label>
 
-        {/* Résultats de recherche, ou raccourcis */}
+
         <AnimatePresence mode="wait" initial={false}>
           {results ? (
             <m.div key="results" className="mt-8 max-w-[760px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} aria-live="polite">
