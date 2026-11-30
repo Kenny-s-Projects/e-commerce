@@ -25,7 +25,7 @@ export default function Footer({ footer, contact, lang = 'fr', onLang }) {
       >
         {/* Signature */}
         <div>
-          <img src="img/logos/Kclick_logo_paysage.png" alt="Logo" className="h-12 w-auto" />
+          <img src="/img/logos/Kclick_logo_paysage_white.webp" alt="Kclick" width="116" height="48" className="h-12 w-auto" />
           <p className="mt-4 text-xs leading-[1.8] text-white/60">
             {footer.signature.map((line) => (
               <span key={line} className="block">{t(line)}</span>
