@@ -6,9 +6,9 @@ import { houses } from '../../data/houses.js'
 
 const ease = [0.22, 1, 0.36, 1]
 const MAX_MS = 1200 // le préchargeur ne reste jamais plus de 1,2 s
-const EMBLEM = '/img/emblem.webp'
+const LOGO = '/img/logos/Kclick_logo_stacked_white.webp' // logo kclick (version claire, sur le dégradé)
 
-// Ce qui doit être prêt avant d'ouvrir le site : polices, emblème, visuels du Hero
+// Ce qui doit être prêt avant d'ouvrir le site : polices, logo, visuels du Hero
 function essentials() {
   const heroImgs = houses.map((h) => h.hero?.img).filter(Boolean)
   const decode = (src) =>
@@ -21,12 +21,12 @@ function essentials() {
         if (img.complete) resolve()
       })
     })
-  return [document.fonts?.ready ?? Promise.resolve(), decode(EMBLEM), ...heroImgs.map(decode)]
+  return [document.fonts?.ready ?? Promise.resolve(), decode(LOGO), ...heroImgs.map(decode)]
 }
 
 /**
- * Préchargeur : emblème + kclick + compteur 0 → 100 % + barre dorée.
- * Le compteur suit le vrai chargement (polices, emblème, visuel du Hero) et ne dépasse jamais 1,2 s.
+ * Préchargeur aux couleurs kclick : dégradé orange, logo kclick, compteur 0 → 100 % + barre blanche.
+ * Le compteur suit le vrai chargement (polices, logo, visuel du Hero) et ne dépasse jamais 1,2 s.
  * À 100 %, appelle onComplete ; App le retire et le panneau remonte comme un rideau.
  * N'apparaît qu'une fois par session, et jamais en mode léger (voir App).
  */
@@ -71,39 +71,24 @@ export default function Loader({ onComplete }) {
     }
   }, [progress])
 
-  const name = 'kclick'.split('')
-
   return (
     <m.div
-      className="fixed inset-0 z-100 flex flex-col bg-black text-paper"
+      className="fixed inset-0 z-100 flex flex-col bg-[linear-gradient(90deg,#b0351f,#ee4a1f)] text-white"
       exit={{ y: '-100%', transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }}
     >
-      {/* Centre : emblème, nom, signature */}
+      {/* Centre : logo kclick, signature */}
       <div className="flex flex-1 flex-col items-center justify-center">
         <m.div
-          className="grid size-24 place-items-center rounded-full bg-paper p-1"
+          className="w-[clamp(150px,18vw,220px)]"
           initial={{ opacity: 0, scale: 0.85, rotate: -40 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.9, ease }}
         >
-          <img src={EMBLEM} alt="" width="96" height="96" decoding="async" className="size-full" />
+          <img src={LOGO} alt="Kclick" width="440" height="564" decoding="async" className="h-auto w-full" />
         </m.div>
 
-        <p className="mt-9 flex text-[30px] font-normal tracking-[0.3em] pl-[0.3em]">
-          {name.map((letter, i) => (
-            <m.span
-              key={i}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease }}
-            >
-              {letter}
-            </m.span>
-          ))}
-        </p>
-
         <m.p
-          className="mt-7 font-serif text-lg italic text-[#96948e]"
+          className="mt-7 font-serif text-lg font-semibold text-white/85"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.45, ease }}
@@ -116,13 +101,13 @@ export default function Loader({ onComplete }) {
       <div className="flex items-end justify-between px-gutter pb-6">
         <p className="font-serif text-[clamp(64px,8vw,104px)] leading-none lining-nums tabular-nums" aria-live="off">
           {count}
-          <span className="text-[0.35em] text-gold">%</span>
+          <span className="text-[0.35em] text-k-peach">%</span>
         </p>
         <p className="caps hidden pb-4 text-[#8a8a85] sm:block">Kinshasa · Pointe-Noire · Lubumbashi</p>
       </div>
 
-      {/* Barre de progression dorée */}
-      <m.div className="h-0.5 origin-left bg-gold" style={{ scaleX: barScale }} />
+      {/* Barre de progression */}
+      <m.div className="h-0.5 origin-left bg-white" style={{ scaleX: barScale }} />
     </m.div>
   )
 }

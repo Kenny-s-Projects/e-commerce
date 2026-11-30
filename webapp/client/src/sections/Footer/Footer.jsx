@@ -15,7 +15,7 @@ const link =
 export default function Footer({ footer, contact, lang = 'fr', onLang }) {
   const t = useT()
   return (
-    <footer className="bg-black px-gutter pt-[clamp(56px,7vw,96px)] pb-8 text-white">
+    <footer className="bg-k-night px-gutter pt-[clamp(56px,7vw,96px)] pb-8 text-white">
       <m.div
         className="grid grid-cols-4 gap-10 max-[900px]:grid-cols-2 max-sm:grid-cols-1"
         initial={{ opacity: 0, y: 24 }}
@@ -25,7 +25,7 @@ export default function Footer({ footer, contact, lang = 'fr', onLang }) {
       >
         {/* Signature */}
         <div>
-          <img src="img/logos/Kclick_logo_paysage.png" alt="Logo" className="h-12 w-auto" />
+          <img src="/img/logos/Kclick_logo_paysage_white.webp" alt="Kclick" width="116" height="48" className="h-12 w-auto" />
           <p className="mt-4 text-xs leading-[1.8] text-white/60">
             {footer.signature.map((line) => (
               <span key={line} className="block">{t(line)}</span>
@@ -36,7 +36,7 @@ export default function Footer({ footer, contact, lang = 'fr', onLang }) {
         {/* Colonnes de liens */}
         {footer.columns.map((col) => (
           <nav key={col.title}>
-            <p className="caps mb-5 text-[9px] text-gold">{t(col.title)}</p>
+            <p className="caps mb-5 text-[9px] text-k-peach">{t(col.title)}</p>
             <ul className="space-y-2.5">
               {col.links.map((l) => (
                 <li key={l.label}>
@@ -49,7 +49,7 @@ export default function Footer({ footer, contact, lang = 'fr', onLang }) {
 
         {/* Contact */}
         <div>
-          <p className="caps mb-5 text-[9px] text-gold">{t('Contact')}</p>
+          <p className="caps mb-5 text-[9px] text-k-peach">{t('Contact')}</p>
           <ul className="space-y-2.5 text-[13px] text-white/80">
             <li>{contact.address}</li>
             <li><a href={contact.phoneHref} className={link}>{contact.phone}</a></li>

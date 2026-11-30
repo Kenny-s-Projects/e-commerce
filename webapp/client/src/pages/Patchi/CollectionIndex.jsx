@@ -191,7 +191,7 @@ function CollectionCards({ collections, counts, onPick }) {
             <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,20,15,0.78)_0%,rgba(12,20,15,0.35)_30%,rgba(12,20,15,0.25)_50%,rgba(12,20,15,0.88)_100%)]" />
 
             <span className="absolute inset-x-6 top-6 block">
-              <span className="caps block text-[11px] tracking-[0.2em] text-gold">
+              <span className="caps block text-[11px] tracking-[0.2em] text-green">
                 {String(i + 1).padStart(2, '0')} · {t('{n} produits', { n: counts[c.id] ?? 0 })}
               </span>
               <span className="mt-1.5 block text-[clamp(26px,7vw,34px)] font-semibold leading-tight">{t(c.label)}</span>
@@ -199,7 +199,7 @@ function CollectionCards({ collections, counts, onPick }) {
 
             <span className="absolute inset-x-6 bottom-6 block">
               <span className="block text-[14px] leading-[1.55] text-white/90">{t(COLLECTION_TEXT[c.id] ?? c.note)}</span>
-              <span className="caps mt-4 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] text-gold">
+              <span className="caps mt-4 inline-flex items-center gap-2 border-b border-green pb-1 text-[11px] text-green">
                 {t('Voir la collection')} <span aria-hidden className="transition-transform duration-500 ease-lux group-active:translate-x-1.5">⟶</span>
               </span>
             </span>

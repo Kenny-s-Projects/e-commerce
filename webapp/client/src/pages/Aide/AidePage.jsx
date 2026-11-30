@@ -151,14 +151,14 @@ export default function AidePage({ section }) {
       </section>
 
       {/* ============ Toujours une personne ============ */}
-      <section className="mx-[clamp(20px,4vw,64px)] mb-[clamp(64px,8vw,104px)] flex flex-wrap items-center justify-between gap-8 rounded-2xl bg-forest-deep p-[clamp(32px,5vw,64px)] text-paper">
+      <section className="mx-[clamp(20px,4vw,64px)] mb-[clamp(64px,8vw,104px)] flex flex-wrap items-center justify-between gap-8 rounded-2xl bg-[linear-gradient(90deg,#a8321d,#c93a1e)] p-[clamp(32px,5vw,64px)] text-white">
         <div>
           <Reveal as="p" className="text-[clamp(26px,3vw,40px)] font-light">
             {t('Toujours une')} <span className="accent">{t('personne')}</span> {t('pour vous répondre.')}
           </Reveal>
-          <p className="mt-2.5 text-[14px] text-paper/75">{contact.phone} · {contact.email} · {t('Horaires [à confirmer]')}</p>
+          <p className="mt-2.5 text-[14px] text-white/85">{contact.phone} · {contact.email} · {t('Horaires [à confirmer]')}</p>
         </div>
-        <a href="https://wa.me/243817723066" target="_blank" rel="noreferrer" className="rounded-full bg-paper px-7 py-4 text-[14px] text-forest-deep transition-transform hover:scale-[1.03]">
+        <a href="https://wa.me/243817723066" target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 text-[14px] text-k-red transition-transform hover:scale-[1.03]">
           {t('Écrire sur WhatsApp')}
         </a>
       </section>

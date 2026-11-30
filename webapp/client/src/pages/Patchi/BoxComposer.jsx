@@ -97,7 +97,7 @@ const BoxComposer = forwardRef(function BoxComposer({ flavors, sizes, pricePerKg
 
         {/* Récapitulatif, avec le coffret qui se remplit */}
         <FadeUp as="aside" className="flex flex-[1_1_320px] flex-col gap-4 self-start bg-forest-deep p-8 text-paper">
-          <p className="caps text-gold">{t('Votre coffret')}</p>
+          <p className="caps text-green">{t('Votre coffret')}</p>
           <div className="rounded-xl bg-green p-[5%]">
             <m.div layout className={`grid gap-1.5 rounded-lg bg-paper p-2.5 ${s.slots > 12 ? 'grid-cols-5' : s.slots > 6 ? 'grid-cols-4' : 'grid-cols-3'}`}>
               <AnimatePresence mode="popLayout">
@@ -131,7 +131,7 @@ const BoxComposer = forwardRef(function BoxComposer({ flavors, sizes, pricePerKg
               </AnimatePresence>
             </span>
           </div>
-          <m.a href={whatsapp} target="_blank" rel="noreferrer" whileTap={{ scale: 0.97 }} className="caps bg-gold py-4 text-center text-forest-deep">
+          <m.a href={whatsapp} target="_blank" rel="noreferrer" whileTap={{ scale: 0.97 }} className="caps bg-paper py-4 text-center text-forest-deep">
             {t('Commander ce coffret sur WhatsApp')}
           </m.a>
           <p className="text-center text-[12px] opacity-80">{t('Prix indicatif. Le coffret sur mesure est préparé avec notre concierge.')}</p>

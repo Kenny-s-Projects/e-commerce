@@ -1,15 +1,15 @@
 @import 'tailwindcss';
 
-/* ---------- Couleurs, typo et animations (tirées des maquettes) ---------- */
+/* ---------- Couleurs, typo et animations (tirées des maquettes ; thème kclick : maquette « kclick · Kenny's International ») ---------- */
 @theme {
-  --color-beige: #e9e3da;   /* fond Kyra et page */
-  --color-cream: #f5f2ec;   /* cartes produit Kyra */
+  --color-beige: #faf6f1;   /* fond de page */
+  --color-cream: #fbf7f2;   /* texte clair sur fond sombre, cartes */
   --color-paper: #f2eee1;   /* crème Patchi */
   --color-green: #8eb48e;   /* Patchi */
   --color-forest: #23402b;  /* texte sur le vert Patchi */
   --color-black: #0a0a0a;   /* adidas, préchargeur */
   --color-ink: #1a1a1a;     /* texte */
-  --color-gold: #c9a96a;    /* préchargeur : % et barre */
+  --color-gold: #d9431e;    /* accent kclick (orange) */
   --color-kyra: #cf6333;    /* couleur officielle Kyra */
   --color-kyra-ink: #140b06; /* texte sur l’orange Kyra (contraste 5:1) */
   --color-kyra-card: #f8f1ea; /* cartes produit Kyra */
@@ -17,8 +17,14 @@
   --color-forest-deep: #1c3322; /* Patchi : vert profond (coffret, bandeaux) */
   --color-celio: #c8102e;    /* Celio : rouge de l’astérisque */
 
-  --font-sans: 'Jost', system-ui, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  /* Couleurs du logo kclick */
+  --color-k-orange: #ee4a1f; /* orange vif (flèche du logo, pastille du panier) */
+  --color-k-red: #b0351f;    /* rouge brique (début des dégradés) */
+  --color-k-peach: #f49d78;  /* pêche (cercle du logo, accents sur fond sombre) */
+  --color-k-night: #26100a;  /* brun nuit (menu, footer, sections sombres) */
+
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-serif: 'Quicksand', 'Nunito', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Dashboard (maquette « kclick dashboard ») */
@@ -70,11 +76,18 @@
   text-transform: uppercase;
 }
 
-/* Mot en serif italique dans les titres */
+/* Mot mis en valeur dans les titres (Quicksand gras, comme le logo kclick) */
 @utility accent {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Dashboard (admin, employé, livreur) : polices d'origine, le thème kclick ne concerne que le site client */
+.dash-theme {
+  display: contents;
+  --font-sans: 'Jost', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
 }
 
 /* Marges latérales de la page */
