@@ -13,8 +13,8 @@ const checkBody = z.object({ email: z.string().trim().toLowerCase().pipe(z.email
 
 authRoutes.post('/staff/check', checkLimiter, validate({ body: checkBody }), async (req, res) =>
   res.json(await service.checkStaff(req.valid.body.email)),
-) // l'e-mail peut-il entrer dans l'espace équipe ?
-// Inscription : 3 vérifications par adresse IP, puis attente de 30 minutes
+) 
+
 const emailLimiter = rateLimit({
   windowMs: 30 * 60_000,
   limit: 3,
