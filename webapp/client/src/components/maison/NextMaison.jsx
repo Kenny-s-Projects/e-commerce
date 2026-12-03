@@ -21,9 +21,8 @@ export default function NextMaison({ id, name, className = '', visual = null }) 
   const lite = useLiteMode() // mode léger : pas de parallaxe
 
   return (
-    <a ref={ref} href={maisonHref(id)} className={`group relative block overflow-hidden px-gutter py-[clamp(72px,9vw,120px)] ${className}`}>
+    <a ref={ref} href={maisonHref(id)} className={`group relative block overflow-hidden px-gutter py-[clamp(52px,9vw,20px)] ${className}`}>
       <div className="flex items-center justify-between gap-8 max-sm:flex-col max-sm:items-start">
-        {/* Le déclencheur est le bloc visible ; les lignes montent depuis leur masque */}
         <m.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
           <div className="overflow-hidden">
             <m.p className="caps mb-5 opacity-80" variants={{ hidden: { y: '100%' }, show: { y: '0%', transition: { duration: 0.8, ease } } }}>
@@ -32,7 +31,7 @@ export default function NextMaison({ id, name, className = '', visual = null }) 
           </div>
           <div className="overflow-hidden pb-[0.1em]">
             <m.p
-              className="text-[clamp(44px,6.4vw,96px)] font-light leading-none tracking-[-0.03em]"
+              className="text-[clamp(24px,6.4vw,56px)] font-light leading-none tracking-[-0.03em]"
               variants={{ hidden: { y: '100%' }, show: { y: '0%', transition: { duration: 1.1, delay: 0.1, ease } } }}
             >
               {t('Continuer chez')} <span className="accent inline-block pr-[0.1em] text-[1.06em]">{name}</span>
