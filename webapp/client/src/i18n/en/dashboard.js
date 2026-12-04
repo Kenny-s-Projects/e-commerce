@@ -632,4 +632,5 @@ export default {
   'Paiement refusé par l’opérateur': 'Payment declined by the operator',
   'Le paiement n’a pas abouti': 'The payment did not go through',
   'Remplacé par une nouvelle demande': 'Replaced by a new request',
+  'Ouvrir l’itinéraire': 'Open directions',
 }

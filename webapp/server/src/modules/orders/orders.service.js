@@ -3,13 +3,14 @@ import { events } from '../../shared/events.js'
 import { badRequest, conflict, forbidden, notFound } from '../../shared/errors.js'
 import { multiply, sum } from '../../shared/money.js'
 import * as payments from '../payments/payments.service.js'
+import { checkPoint, outOfZoneMessage } from '../delivery/delivery.service.js'
+import { rememberFromOrder } from '../addresses/addresses.service.js'
 import * as model from './orders.model.js'
 import { forBrand, forCustomer, presentOrder } from './orders.present.js'
 import { computeOrderState, customerCanCancel, tabOf } from './orders.status.js'
 
 // Règles métier des commandes.
 
-export const DELIVERY_FEE = 4 // Gombe, le jour même (autres communes à définir)
 
 export const TAB_STATUSES = {
   en_attente: ['en_attente'],
@@ -30,6 +31,29 @@ const startOfToday = () => {
  * Maison fermée (« bientôt disponible ») : refusé. Vente au kilo : stock en kg sur le produit.
  */
 export async function placeOrder(user, data) {
+  // Livraison : le point (épingle) doit être dans une commune ouverte ; commune et frais viennent du serveur
+  let address = null
+  let deliveryFee = 0
+  if (data.mode === 'livraison') {
+    const zone = await checkPoint(data.address.lat, data.address.lng)
+    if (!zone.deliverable)
+      throw badRequest('OUT_OF_ZONE', outOfZoneMessage(zone.communes), [{ field: 'address', message: outOfZoneMessage(zone.communes), communes: zone.communes }])
+    deliveryFee = zone.fee
+    const a = data.address
+    address = {
+      commune: zone.commune,
+      street: a.street,
+      quartier: a.quartier || null,
+      landmark: a.landmark || null,
+      lat: a.lat,
+      lng: a.lng,
+      place_id: a.placeId || null,
+      source: a.source || null,
+      accuracy_m: a.accuracy == null ? null : Math.round(a.accuracy),
+      zone_checked_at: new Date().toISOString(),
+    }
+  }
+
   // Une même variante peut apparaître deux fois (deux mots cadeau) : on additionne pour le stock
   const wanted = new Map()
   for (const item of data.items) wanted.set(item.variantId, (wanted.get(item.variantId) ?? 0) + item.quantity)
@@ -72,7 +96,6 @@ export async function placeOrder(user, data) {
     }
 
     const subtotal = sum(data.items.map((i) => multiply(variants.get(i.variantId).price, i.quantity)))
-    const deliveryFee = data.mode === 'livraison' ? DELIVERY_FEE : 0
     const total = sum([subtotal, deliveryFee])
     const pickup = data.mode === 'retrait' ? await model.findPickupBrand(db) : null
     if (data.mode === 'retrait' && !pickup) throw badRequest('NO_PICKUP_POINT', 'Aucun point de retrait disponible')
@@ -83,7 +106,7 @@ export async function placeOrder(user, data) {
       phone: data.customer.phone,
       email: data.customer.email ?? null,
       mode: data.mode,
-      address: data.mode === 'livraison' ? data.address : null,
+      address,
       pickupBrandId: pickup?.id ?? null,
       paymentMethod: data.paymentMethod,
       subtotal,
@@ -119,6 +142,8 @@ export async function placeOrder(user, data) {
       payerPhone: data.payerPhone ?? null,
     })
     await model.insertHistory(db, { orderId: created.id, to: 'en_attente', by: user?.id ?? null })
+    // Client connecté : l'adresse livrée est retenue pour sa prochaine commande (« Mes adresses »)
+    if (user && address) await rememberFromOrder(db, user.id, address)
 
     return { ...created, total }
   })

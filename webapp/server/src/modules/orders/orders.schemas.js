@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { lat, lng } from '../delivery/delivery.schemas.js'
 
 export const PROVIDERS = ['M-Pesa', 'Orange Money', 'Airtel Money']
 
@@ -15,10 +16,17 @@ export const createOrderBody = z
     mode: z.enum(['livraison', 'retrait']),
     address: z
       .object({
-        commune: z.string().trim().min(2, 'Commune obligatoire'),
-        quartier: z.string().trim().optional(),
-        street: z.string().trim().min(2, 'Adresse obligatoire'),
-        landmark: z.string().trim().optional(),
+        // Commune : envoyée par le site, mais le serveur la déduit toujours du point (lat, lng)
+        commune: z.string().trim().max(80).optional(),
+        quartier: z.string().trim().max(80).optional(),
+        street: z.string().trim().min(2, 'Adresse obligatoire').max(200),
+        landmark: z.string().trim().max(200).optional(),
+        // Point de la carte (épingle) : obligatoire pour une livraison
+        lat: lat.optional(),
+        lng: lng.optional(),
+        placeId: z.string().trim().max(300).optional(),
+        source: z.enum(['suggestion', 'carte', 'gps']).optional(),
+        accuracy: z.number().min(0).max(100000).optional(), // précision GPS en mètres (« Me localiser »)
       })
       .optional(),
     paymentMethod: z.enum(['mobile_money', 'carte'], 'Moyen de paiement : mobile_money ou carte'),
@@ -39,6 +47,8 @@ export const createOrderBody = z
   .superRefine((o, ctx) => {
     if (o.mode === 'livraison' && !o.address)
       ctx.addIssue({ code: 'custom', path: ['address'], message: 'Adresse de livraison obligatoire' })
+    else if (o.mode === 'livraison' && (o.address.lat == null || o.address.lng == null))
+      ctx.addIssue({ code: 'custom', path: ['address'], message: 'Placez l’épingle sur la carte : elle est obligatoire pour la livraison' })
     if (o.paymentMethod === 'mobile_money' && !o.provider)
       ctx.addIssue({ code: 'custom', path: ['provider'], message: 'Opérateur mobile money obligatoire' })
     if (o.paymentMethod === 'mobile_money' && !o.payerPhone)

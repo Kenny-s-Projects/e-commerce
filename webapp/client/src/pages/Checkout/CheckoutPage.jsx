@@ -16,6 +16,7 @@ import PaymentStatus from '../../components/PaymentStatus/PaymentStatus.jsx'
 import { goToCardPage, startPayment } from '../../lib/payment.js'
 import AddressPicker from '../../components/AddressPicker/AddressPicker.jsx'
 import { deliveryZoneFor } from '../../lib/deliveryZones.js'
+import { listAddresses, toPlace } from '../../lib/addresses.js'
 
 const ease = [0.22, 1, 0.36, 1]
 const DEFAULT_FEE = 4 // Gombe, le jour même (remplacé par les paramètres de l'API)
@@ -120,6 +121,27 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
   const [done, setDone] = useState(() => new Set()) // étapes validées
   const sendingRef = useRef(false) // garde contre la double soumission
   const [focusTick, setFocusTick] = useState(0) // > 0 : l'utilisateur a changé d'étape → le focus suit
+
+  // Client connecté : ses adresses enregistrées ; la par défaut est proposée si aucune épingle n'est encore posée
+  const [saved, setSaved] = useState([])
+  useEffect(() => {
+    let alive = true
+    getAccessToken()
+      .then((token) => (token ? listAddresses() : []))
+      .then((list) => {
+        if (!alive || !list?.length) return
+        setSaved(list)
+        const def = list.find((a) => a.isDefault && a.lat != null)
+        if (def) {
+          setPlace((p) => (Number.isFinite(p.lat) ? p : toPlace(def)))
+          setForm((f) => (f.notes ? f : { ...f, notes: def.landmark ?? '' }))
+        }
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [])
 
   // Client connecté : nom, téléphone et e-mail de son profil (supabase-js n'est pas chargé pour un visiteur sans session)
   useEffect(() => {
@@ -446,6 +468,34 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
             {delivery === 'livraison' && (
               <m.div key="addr" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
                 <div className="flex flex-col gap-4 pt-5">
+                  {saved.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-[12px]">{t('Mes adresses')}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {saved.map((a) => {
+                          const on = place.lat === a.lat && place.lng === a.lng
+                          return (
+                            <button
+                              key={a.id}
+                              type="button"
+                              aria-pressed={on}
+                              disabled={!a.deliverable}
+                              title={a.deliverable ? undefined : t('Hors zone : livraison pas disponible pour le moment')}
+                              onClick={() => {
+                                setPlace(toPlace(a))
+                                setForm((f) => ({ ...f, notes: a.landmark ?? '' }))
+                                if (errors.address) setErrors((e) => ({ ...e, address: undefined }))
+                              }}
+                              className={`max-w-full rounded-full border px-4 py-2 text-left text-[13px] transition-colors disabled:opacity-45 ${on ? 'border-ink bg-ink text-white' : 'border-ink/20 hover:border-ink'}`}
+                            >
+                              <span className="font-medium">{a.label || t('Adresse')}</span>
+                              <span className={`ml-1.5 ${on ? 'text-white/75' : 'text-ink/60'}`}>· {a.street.length > 38 ? `${a.street.slice(0, 38)}…` : a.street}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
                   <AddressPicker
                     value={place}
                     onChange={(next) => {

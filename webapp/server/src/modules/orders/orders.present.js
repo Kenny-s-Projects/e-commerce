@@ -48,7 +48,15 @@ export function presentOrder(row) {
     mode: row.mode,
     deliveryFee: Number(row.delivery_fee),
     address: row.address_snapshot
-      ? { commune: row.address_snapshot.commune ?? '', street: row.address_snapshot.street ?? '', landmark: row.address_snapshot.landmark ?? '', quartier: row.address_snapshot.quartier ?? '' }
+      ? {
+          commune: row.address_snapshot.commune ?? '',
+          street: row.address_snapshot.street ?? '',
+          landmark: row.address_snapshot.landmark ?? '',
+          quartier: row.address_snapshot.quartier ?? '',
+          // Point de la carte : itinéraire pour le livreur (« Ouvrir l'itinéraire »)
+          lat: row.address_snapshot.lat ?? null,
+          lng: row.address_snapshot.lng ?? null,
+        }
       : null,
     pickup: row.pickup_brand ? { brand: row.pickup_brand, name: row.pickup_brand_name, address: row.pickup_address } : null,
     note: row.customer_note ?? null,

@@ -27,7 +27,7 @@ before(async () => {
 const checkout = (overrides = {}) => ({
   customer: { name: 'Aline Mbuyi', phone: '+243 810 000 000', email: 'aline@example.com' },
   mode: 'livraison',
-  address: { commune: 'Gombe', street: '12 avenue du Commerce', landmark: 'En face de la banque' },
+  address: { commune: 'Gombe', street: '12 avenue du Commerce', landmark: 'En face de la banque', lat: -4.3086, lng: 15.3104, source: 'carte' },
   paymentMethod: 'mobile_money',
   provider: 'M-Pesa',
   payerPhone: '+243 810 000 000',

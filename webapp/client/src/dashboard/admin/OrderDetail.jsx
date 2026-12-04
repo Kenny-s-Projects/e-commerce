@@ -8,6 +8,7 @@ import { timeline } from '../lib/timeline.js'
 import { Button, Card, PartPill, Pill, StatusPill, telHref, waHref } from '../ui/ui.jsx'
 import Icon from '../ui/Icon.jsx'
 import { tr } from '../lib/i18n.js'
+import { directionsUrl } from '../../lib/googleMaps.js'
 
 
 const PAYMENT_TONE = {
@@ -143,6 +144,14 @@ function Customer({ order }) {
             <>
               <br />
               {tr('Repère :')} {order.address.landmark}
+            </>
+          )}
+          {order.address.lat != null && order.address.lng != null && (
+            <>
+              <br />
+              <a href={directionsUrl(order.address.lat, order.address.lng)} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-[13px] underline decoration-d-border underline-offset-4 hover:decoration-d-ink">
+                {tr('Ouvrir l’itinéraire')} ↗
+              </a>
             </>
           )}
         </p>

@@ -58,7 +58,7 @@ const checkout = (overrides = {}) =>
   orders.placeOrder(null, {
     customer: { name: 'Merveille Kabongo', phone: '+243810000000', email: 'merveille@exemple.com' },
     mode: 'livraison',
-    address: { commune: 'Gombe', street: 'avenue de la Justice', landmark: 'portail bleu' },
+    address: { commune: 'Gombe', street: 'avenue de la Justice', landmark: 'portail bleu', lat: -4.3086, lng: 15.3104 },
     paymentMethod: 'mobile_money',
     provider: 'M-Pesa',
     payerPhone: '+243810000000',

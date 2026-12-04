@@ -2,13 +2,14 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { useLang, useT } from '../../i18n/lang.js'
-import { addresses as demoAddresses, favorites, STATUS } from '../../data/account.js'
+import { favorites, STATUS } from '../../data/account.js'
+import Addresses from './Addresses.jsx'
 import { getProduct, productGallery } from '../../data/products.js'
 import { formatPrice } from '../../data/houses.js'
 import { useLive } from '../../data/live.js'
 import { api } from '../../lib/api.js'
 import { signOut } from '../../lib/supabase.js'
-import { Houses, StatusPill, ease, fadeUp, inputClass, underline } from './accountUi.jsx'
+import { Houses, StatusPill, ease, fadeUp, underline } from './accountUi.jsx'
 import { ListRow, Profile as ProfileSkeleton, SkeletonGroup } from '../../components/Skeleton/Skeleton.jsx'
 
 export const PROFILE_TABS = [
@@ -188,82 +189,6 @@ function Orders({ orders }) {
           ))}
         </ul>
       </section>
-    </div>
-  )
-}
-
-function Addresses() {
-  const t = useT()
-  const [list, setList] = useState(demoAddresses)
-  const [adding, setAdding] = useState(false)
-  const [form, setForm] = useState({ label: '', street: '', landmark: '' })
-  const [error, setError] = useState(false)
-
-  const save = (e) => {
-    e.preventDefault()
-    if (!form.street.trim()) return setError(true)
-    setList((l) => [...l, { id: `a${l.length + 1}`, label: form.label.trim() || t('Adresse'), commune: 'Gombe', street: form.street.trim(), landmark: form.landmark.trim(), isDefault: false }])
-    setForm({ label: '', street: '', landmark: '' })
-    setAdding(false)
-    setError(false)
-  }
-
-  return (
-    <div>
-      <p className="mb-5 text-[13px] text-ink/60">{t('Bientôt : vos adresses seront enregistrées avec votre compte. En attente, elles restent sur cet appareil.')}</p>
-      <ul className="grid gap-4 md:grid-cols-2">
-        {list.map((a) => (
-          <li key={a.id} className="flex flex-col gap-2 border border-[#e6e1d6] p-5">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-[15px] font-medium">{t(a.label)}</p>
-              {a.isDefault && <span className="caps text-[9px] text-[#86671f]">{t('Par défaut')}</span>}
-            </div>
-            <p className="text-[14px] leading-[1.6] text-ink/75">
-              {a.commune}, {a.street}
-              {a.landmark && (
-                <>
-                  <br />
-                  {t('Repère')} : {a.landmark}
-                </>
-              )}
-            </p>
-          </li>
-        ))}
-      </ul>
-
-      {adding ? (
-        <form onSubmit={save} noValidate className="mt-6 grid max-w-[560px] gap-4 border border-ink p-5">
-          <p className="text-[15px] font-medium">{t('Nouvelle adresse')}</p>
-          <input aria-label={t('Nom de l’adresse (Maison, Bureau…)')} placeholder={t('Nom de l’adresse (Maison, Bureau…)')} value={form.label} onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))} className={inputClass(false)} />
-          <div>
-            <input
-              aria-label={t('Rue et numéro, à Gombe')}
-              placeholder={t('Rue et numéro, à Gombe')}
-              value={form.street}
-              onChange={(e) => {
-                setForm((f) => ({ ...f, street: e.target.value }))
-                setError(false)
-              }}
-              aria-invalid={error || undefined}
-              className={inputClass(error)}
-            />
-            {error && <p className="mt-2 text-[12px] text-celio">{t('Indiquez la rue.')}</p>}
-          </div>
-          <input aria-label={t('Point de repère pour le livreur')} placeholder={t('Point de repère pour le livreur')} value={form.landmark} onChange={(e) => setForm((f) => ({ ...f, landmark: e.target.value }))} className={inputClass(false)} />
-          <div className="flex flex-wrap gap-3">
-            <button type="submit" className="caps h-12 flex-1 bg-ink px-6 text-[11px] text-white">
-              {t('Enregistrer')}
-            </button>
-            <button type="button" onClick={() => setAdding(false)} className="caps h-12 border border-ink px-6 text-[11px]">
-              {t('Annuler')}
-            </button>
-          </div>
-        </form>
-      ) : (
-        <button type="button" onClick={() => setAdding(true)} className="caps mt-6 h-12 border border-ink px-6 text-[11px] transition-colors hover:bg-ink hover:text-white">
-          + {t('Ajouter une adresse')}
-        </button>
-      )}
     </div>
   )
 }

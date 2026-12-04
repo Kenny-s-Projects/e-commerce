@@ -4,6 +4,7 @@ import { Button, Card, Mono, Pill, telHref, waHref } from '../ui/ui.jsx'
 import Icon from '../ui/Icon.jsx'
 import { brandList, pickupParts, useRider } from './rider.js'
 import { useStore } from '../store/store.jsx'
+import { directionsUrl } from '../../lib/googleMaps.js'
 import { tr } from '../lib/i18n.js'
 
 const lower = (s = '') => s.charAt(0).toLowerCase() + s.slice(1)
@@ -164,6 +165,17 @@ export default function Course({ number }) {
               </>
             )}
           </p>
+          {address.lat != null && address.lng != null && (
+            <a
+              href={directionsUrl(address.lat, address.lng)}
+              target="_blank"
+              rel="noreferrer"
+              className="mb-2.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-d-ink text-[15px] text-white hover:bg-black"
+            >
+              <Icon name="dispatch" className="size-[18px]" />
+              {tr('Ouvrir l’itinéraire')}
+            </a>
+          )}
           <div className="grid grid-cols-2 gap-2.5">
             <a href={telHref(order.customer.phone)} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-d-ink text-[15px] hover:bg-d-soft">
               <Icon name="phone" className="size-[18px]" />

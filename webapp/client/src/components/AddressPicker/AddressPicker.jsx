@@ -131,6 +131,20 @@ export default function AddressPicker({ value, onChange, zones, onPickup, error,
     }
   }, [attempt])
 
+  // Adresse changée de l'extérieur (adresse enregistrée choisie, effacement) : l'épingle suit
+  useEffect(() => {
+    const { map, marker } = api.current
+    if (status !== 'ready' || !marker) return
+    if (Number.isFinite(value.lat) && Number.isFinite(value.lng)) {
+      const cur = marker.position && coord(marker.position)
+      if (!cur || cur.lat !== value.lat || cur.lng !== value.lng || !marker.map) {
+        marker.position = { lat: value.lat, lng: value.lng }
+        marker.map = map
+        map?.panTo({ lat: value.lat, lng: value.lng })
+      }
+    } else if (marker.map) marker.map = null
+  }, [value.lat, value.lng, status])
+
   // Suggestions d'adresse (Google Places), limitées à la RDC et centrées sur Kinshasa
   const query = value.street ?? ''
   useEffect(() => {
