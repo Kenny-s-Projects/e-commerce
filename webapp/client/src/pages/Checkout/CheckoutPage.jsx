@@ -14,6 +14,8 @@ import { DEFAULT_CODE, formatPhone, phoneError, splitPhone } from '../../compone
 import { HOME_HREF } from '../../hooks/useHashRoute.js'
 import PaymentStatus from '../../components/PaymentStatus/PaymentStatus.jsx'
 import { goToCardPage, startPayment } from '../../lib/payment.js'
+import AddressPicker from '../../components/AddressPicker/AddressPicker.jsx'
+import { deliveryZoneFor } from '../../lib/deliveryZones.js'
 
 const ease = [0.22, 1, 0.36, 1]
 const DEFAULT_FEE = 4 // Gombe, le jour même (remplacé par les paramètres de l'API)
@@ -67,7 +69,7 @@ function stepOfServerField(field = '') {
  */
 // Dernière adresse de livraison utilisée sur cet appareil (gardée dans le navigateur seulement)
 const ADDRESS_KEY = 'kclick-last-address'
-const ADDRESS_FIELDS = ['address', 'quartier', 'commune', 'notes']
+const ADDRESS_FIELDS = ['address', 'notes'] // + le point de la carte (lat, lng, placeId, source)
 function readLastAddress() {
   try {
     const a = JSON.parse(localStorage.getItem(ADDRESS_KEY) ?? 'null')
@@ -76,9 +78,10 @@ function readLastAddress() {
     return null
   }
 }
-function saveLastAddress(form) {
+function saveLastAddress(form, place) {
   try {
-    localStorage.setItem(ADDRESS_KEY, JSON.stringify(Object.fromEntries(ADDRESS_FIELDS.map((k) => [k, form[k] ?? '']))))
+    const point = { lat: place.lat, lng: place.lng, placeId: place.placeId ?? null, source: place.source ?? null }
+    localStorage.setItem(ADDRESS_KEY, JSON.stringify({ ...Object.fromEntries(ADDRESS_FIELDS.map((k) => [k, form[k] ?? ''])), address: place.street ?? '', ...point }))
   } catch {
     /* stockage indisponible : l'adresse ne sera pas proposée la prochaine fois */
   }
@@ -97,7 +100,13 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
   const [form, setForm] = useState(() => {
     const empty = { name: '', phone: '', phoneCode: DEFAULT_CODE, email: '', address: '', quartier: '', commune: 'Gombe', notes: '', operator: DEFAULT_OPERATORS[0], momo: '', momoCode: DEFAULT_CODE }
     const last = readLastAddress()
-    return last ? fillEmpty(empty, { address: last.address, quartier: last.quartier, notes: last.notes }) : empty
+    return last ? fillEmpty(empty, { notes: last.notes }) : empty
+  })
+  // Adresse de livraison : texte + point de la carte (épingle obligatoire pour livrer). Reprend la dernière adresse livrée.
+  const [place, setPlace] = useState(() => {
+    const last = readLastAddress()
+    const ok = Number.isFinite(last?.lat) && Number.isFinite(last?.lng)
+    return { street: last?.address ?? '', lat: ok ? last.lat : null, lng: ok ? last.lng : null, placeId: last?.placeId ?? null, source: ok ? last.source ?? 'carte' : null, accuracy: null }
   })
   const [delivery, setDelivery] = useState('livraison')
   const [payment, setPayment] = useState('mobile_money')
@@ -163,7 +172,9 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
   }, [sending, payment])
 
   const zones = settings?.delivery?.zones?.length ? settings.delivery.zones : [{ commune: 'Gombe', fee: DEFAULT_FEE, delay: 'Le jour même' }]
-  const zone = zones.find((z) => z.commune === form.commune) ?? zones[0]
+  // Zone du point choisi sur la carte (commune, frais) ; avant l'épingle : la première zone livrée, pour l'affichage
+  const pinZone = Number.isFinite(place.lat) && Number.isFinite(place.lng) ? deliveryZoneFor(place.lat, place.lng, zones) : null
+  const zone = pinZone?.zone ?? zones[0]
   const operators = settings?.payments?.mobileMoney?.length ? settings.payments.mobileMoney : DEFAULT_OPERATORS
   const payments = PAYMENT.filter((p) => !settings || (p.id === 'carte' ? settings.payments?.card : settings.payments?.mobileMoney?.length))
 
@@ -191,6 +202,14 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
   const validate = (keys) => {
     const errs = {}
     for (const k of keys) {
+      // Livraison : l'épingle est obligatoire, et doit être dans une commune livrée
+      if (k === 'address') {
+        if (delivery !== 'livraison') continue
+        if (!pinZone) errs.address = 'Placez l’épingle sur la carte : cherchez votre adresse, touchez la carte ou utilisez « Me localiser ».'
+        else if (!pinZone.deliverable) errs.address = 'Livraison pas disponible à cette adresse.'
+        else if (!place.street.trim()) errs.address = 'Écrivez votre adresse (avenue, numéro).'
+        continue
+      }
       if (k === 'email' && !form.email.trim()) errs.email = 'Votre e-mail est nécessaire pour recevoir la confirmation et le suivi de votre commande.'
       else if (required.includes(k) && !form[k].trim()) errs[k] = 'Champ obligatoire'
       else if (PHONE_FIELDS[k] && required.includes(k) && phoneError(form[PHONE_FIELDS[k]], form[k])) errs[k] = phoneError(form[PHONE_FIELDS[k]], form[k])
@@ -237,7 +256,17 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
       mode: delivery,
       address:
         delivery === 'livraison'
-          ? { commune: zone.commune, street: form.address.trim(), quartier: form.quartier.trim() || undefined, landmark: form.notes.trim() || undefined }
+          ? {
+              commune: pinZone.commune,
+              street: place.street.trim(),
+              landmark: form.notes.trim() || undefined,
+              // Point de la carte (le serveur revérifiera la zone)
+              lat: place.lat,
+              lng: place.lng,
+              placeId: place.placeId || undefined,
+              source: place.source || undefined,
+              accuracy: place.accuracy ?? undefined,
+            }
           : undefined,
       paymentMethod: payment,
       provider: payment === 'mobile_money' ? form.operator : undefined,
@@ -251,7 +280,7 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
     try {
       const created = await api.post('/orders', body)
       rememberOrder(created.number, phone)
-      if (delivery === 'livraison') saveLastAddress(form)
+      if (delivery === 'livraison') saveLastAddress(form, place)
       // Paiement en ligne (MaishaPay) : demande sur le téléphone, ou page de paiement sécurisée pour la carte.
       // Si le lancement échoue, la commande reste enregistrée : le client réessaie depuis la confirmation.
       const payState = await startPayment(created.number, phone).catch(() => null)
@@ -374,7 +403,7 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
     1: [form.name.trim(), form.phone.trim() && formatPhone(form.phoneCode, form.phone), form.email.trim()].filter(Boolean).join(' · '),
     2:
       delivery === 'livraison'
-        ? `${t('Livraison à {c}', { c: zone.commune })} · ${[form.address.trim(), form.quartier.trim()].filter(Boolean).join(', ')}`
+        ? `${t('Livraison à {c}', { c: zone.commune })} · ${place.street.trim()}`
         : `${t('Retrait en boutique')} · 124 Boulevard du 30 Juin, Gombe`,
   }
 
@@ -416,22 +445,19 @@ export default function CheckoutPage({ items, fromCart, onDone }) {
             <Choices options={DELIVERY} value={delivery} onChange={setDelivery} name="delivery" t={t} showPrice />
             {delivery === 'livraison' && (
               <m.div key="addr" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
-                <div className="grid grid-cols-2 gap-4 pt-5 max-sm:grid-cols-1">
-                  {field('address', 'Adresse de livraison', { autoComplete: 'street-address', wide: true, placeholder: t('Avenue, numéro') })}
-                  {zones.length > 1 ? (
-                    <div>
-                      <label htmlFor="co-commune" className="mb-1.5 block text-[12px]">{t('Commune')}</label>
-                      <select id="co-commune" value={zone.commune} onChange={set('commune')} className="h-12 w-full rounded-lg border border-ink/20 bg-white px-4 text-[14px]">
-                        {zones.map((z) => <option key={z.commune} value={z.commune}>{z.commune} · {formatPrice(z.fee)}</option>)}
-                      </select>
-                    </div>
-                  ) : (
-                    field('commune', 'Commune', { readOnly: true })
-                  )}
-                  {field('quartier', 'Quartier (facultatif)')}
+                <div className="flex flex-col gap-4 pt-5">
+                  <AddressPicker
+                    value={place}
+                    onChange={(next) => {
+                      setPlace(next)
+                      if (errors.address) setErrors((e) => ({ ...e, address: undefined }))
+                    }}
+                    zones={zones}
+                    onPickup={() => setDelivery('retrait')}
+                    error={errors.address}
+                  />
                   {field('notes', 'Point de repère pour le livreur (facultatif)', { wide: true, placeholder: t('Ex. portail bleu, en face de la pharmacie') })}
                 </div>
-                <p className="mt-3 text-[12px] text-ink/60">{t('Livraison hors de Gombe : [à confirmer]. Écrivez au concierge pour une autre commune.')}</p>
               </m.div>
             )}
             <ContinueButton t={t} />
