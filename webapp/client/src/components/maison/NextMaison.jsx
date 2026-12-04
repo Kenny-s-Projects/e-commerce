@@ -18,10 +18,10 @@ export default function NextMaison({ id, name, className = '', visual = null }) 
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [50, -50])
-  const lite = useLiteMode() // mode léger : pas de parallaxe
+  const lite = useLiteMode() 
 
   return (
-    <a ref={ref} href={maisonHref(id)} className={`group relative block overflow-hidden px-gutter py-[clamp(52px,9vw,20px)] ${className}`}>
+    <a ref={ref} href={maisonHref(id)} className={`group relative block overflow-hidden px-gutter py-[clamp(32px,9vw,20px)] ${className}`}>
       <div className="flex items-center justify-between gap-8 max-sm:flex-col max-sm:items-start">
         <m.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
           <div className="overflow-hidden">
@@ -35,12 +35,12 @@ export default function NextMaison({ id, name, className = '', visual = null }) 
               variants={{ hidden: { y: '100%' }, show: { y: '0%', transition: { duration: 1.1, delay: 0.1, ease } } }}
             >
               {t('Continuer chez')} <span className="accent inline-block pr-[0.1em] text-[1.06em]">{name}</span>
-              <span aria-hidden className="ml-4 inline-block text-[0.5em] opacity-0 transition-all duration-500 ease-lux group-hover:translate-x-2 group-hover:opacity-100">⟶</span>
+              <span aria-hidden className="ml-4 inline-block text-[0.8em] opacity-0 transition-all duration-500 ease-lux group-hover:translate-x-2 group-hover:opacity-100">⟶</span>
             </m.p>
           </div>
         </m.div>
         {visual && (
-          <m.div style={lite ? undefined : { y }} className="shrink-0">
+          <m.div style={lite ? undefined : { y }} className="shrink-0 max-sm:hidden flex">
             <div className="transition-transform duration-700 ease-lux group-hover:-translate-y-3 group-hover:-rotate-3">{visual}</div>
           </m.div>
         )}
